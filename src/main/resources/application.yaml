@@ -1,14 +1,14 @@
 spring:
   application:
     name: github-mcp-client
-  
-  ai: 
+
+  ai:
     openai:
       api-key: ${OPENAI_API_KEY}
       chat:
-        options: 
-          model: gpt-5.4-mini 
-  
+        options:
+          model: gpt-5.4-mini
+
     mcp:
       client:
         enabled: true
@@ -17,31 +17,31 @@ spring:
         type: SYNC
         request-timeout: 30s
 
-      stdio:
-        connections:
-          github:
-            command: docker
-            args:
-              - run
-              - -i
-              - --rm
-              - -e
-              - GITHUB_PERSONAL_ACCESS_TOKEN
-              - ghcr.io/github/github-mcp-server:latest
-              - stdio
-              - --read-only
-            env:
-              GITHUB_PERSONAL_ACCESS_TOKEN: ${GITHUB_PERSONAL_ACCESS_TOKEN}
-server: 
+        stdio:
+          connections:
+            github:
+              command: docker
+              args:
+                - run
+                - -i
+                - --rm
+                - -e
+                - GITHUB_PERSONAL_ACCESS_TOKEN
+                - ghcr.io/github/github-mcp-server:latest
+                - stdio
+                - --read-only
+              env:
+                GITHUB_PERSONAL_ACCESS_TOKEN: ${GITHUB_PERSONAL_ACCESS_TOKEN}
+
+server:
   port: 8080
 
-management: 
+management:
   endpoints:
-    web: 
-      exposure: 
-        include: health, info 
+    web:
+      exposure:
+        include: health, info
 
   endpoint:
     health:
       show-details: always
-  
